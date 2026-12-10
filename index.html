@@ -13,7 +13,7 @@
 <script>
 /* =====================================================================
    EDIT YOUR SITE HERE. Change text, links and projects below; the page
-   builds itself from this block. Images live in the img/ folder.
+   builds itself from this block. Images sit next to this file.
    ===================================================================== */
 const SITE = {
   name: "Anoop Janardhanan",
@@ -27,27 +27,27 @@ const SITE = {
   statement: "Five years modelling and engraving in 3D taught me form and detail. Two years designing brands, posters and packaging taught me to make an idea read in a second. Now I teach both.",
   groups: ["3D", "Branding & packaging", "Posters & print", "Illustration", "Retouching", "Motion"],
   /* media: "img" one cover, "fan" three images fanned, "swap" changes on hover, "reel" opens the video.
-     images: your own list of image paths, e.g. ["img/work/my-poster.jpg"]. local: ["name", count] for img/work/name-01.webp and so on.
+     images: your own list of image paths, e.g. ["my-poster.jpg"]. local: ["name", count] for name-01.webp and so on.
      remote: images shown straight from Behance (they load once the site is online).
      featured: true puts it in the big top six. hide: true keeps it off the site. */
   projects: [
-    { id: "highflame", title: "High Flame Enterprise", group: "Branding & packaging", line: "Brand identity", media: "img", cover: "img/behance/highflame.webp", remote: "highflame", url: "https://www.behance.net/gallery/147028177/HIGH-FLAME-ENTERPRISE-BRANDING", featured: true },
-    { id: "zokolat", title: "Zokolat Chocolates", group: "Branding & packaging", line: "Branding and social posts for a craft chocolate label", media: "img", cover: "img/behance/zokolat.webp", remote: "zokolat", url: "https://www.behance.net/gallery/175994613/ZOKOLAT-CHOCOLATES", featured: true },
+    { id: "highflame", title: "High Flame Enterprise", group: "Branding & packaging", line: "Brand identity", media: "img", cover: "highflame.webp", remote: "highflame", url: "https://www.behance.net/gallery/147028177/HIGH-FLAME-ENTERPRISE-BRANDING", featured: true },
+    { id: "zokolat", title: "Zokolat Chocolates", group: "Branding & packaging", line: "Branding and social posts for a craft chocolate label", media: "img", cover: "zokolat.webp", remote: "zokolat", url: "https://www.behance.net/gallery/175994613/ZOKOLAT-CHOCOLATES", featured: true },
     { id: "bee", title: "Honey bee", group: "3D", line: "Modelled in Autodesk Maya, shaded and wireframe", media: "swap", local: ["bee", 7], featured: true },
-    { id: "stand", title: "Product display stand", group: "3D", line: "Retail display stand for Zokolat, modelled and rendered", media: "img", cover: "img/behance/stand.webp", remote: "stand", url: "https://www.behance.net/gallery/170821141/Product-display-stand", featured: true },
+    { id: "stand", title: "Product display stand", group: "3D", line: "Retail display stand for Zokolat, modelled and rendered", media: "img", cover: "stand.webp", remote: "stand", url: "https://www.behance.net/gallery/170821141/Product-display-stand", featured: true },
     { id: "campaign", title: "Aanvios social campaign", group: "Posters & print", line: "Social media posters for Aanvios Multimedia Academy", media: "fan", local: ["campaign", 18], tint: "#A2443E", featured: true },
-    { id: "gameassets", title: "3D game assets", group: "3D", line: "Scooter, handheld console and biplane. Turntable videos on Behance", media: "img", cover: "img/behance/gameassets.webp", remote: "gameassets", url: "https://www.behance.net/gallery/178649191/3D-Game-assets", featured: true },
-    { id: "unique", title: "UNIQUE 3D logo", group: "3D", line: "3D logo render", media: "img", cover: "img/behance/unique.webp", remote: "unique", url: "https://www.behance.net/gallery/170820539/UNIQUE" },
-    { id: "studio", title: "Studio floor design", group: "3D", line: "TV studio set, modelled in 3D", media: "img", cover: "img/behance/studio.webp", remote: "studio", url: "https://www.behance.net/gallery/175994149/STUDIO-FLOOR-DESIGNING" },
+    { id: "gameassets", title: "3D game assets", group: "3D", line: "Scooter, handheld console and biplane. Turntable videos on Behance", media: "img", cover: "gameassets.webp", remote: "gameassets", url: "https://www.behance.net/gallery/178649191/3D-Game-assets", featured: true },
+    { id: "unique", title: "UNIQUE 3D logo", group: "3D", line: "3D logo render", media: "img", cover: "unique.webp", remote: "unique", url: "https://www.behance.net/gallery/170820539/UNIQUE" },
+    { id: "studio", title: "Studio floor design", group: "3D", line: "TV studio set, modelled in 3D", media: "img", cover: "studio.webp", remote: "studio", url: "https://www.behance.net/gallery/175994149/STUDIO-FLOOR-DESIGNING" },
     { id: "jumbo", title: "Jumbo Matches packaging", group: "Branding & packaging", line: "Matchbox packaging concept, front and back", media: "fan", local: ["jumbo", 2], tint: "#D99550" },
     { id: "brochure", title: "Aanvios course brochure", group: "Posters & print", line: "Programme brochure for Aanvios Multimedia Academy", media: "fan", local: ["brochure", 10], tint: "#95361F" },
     { id: "events", title: "Event and workshop posters", group: "Posters & print", line: "Workshops, events and admissions", media: "fan", local: ["events", 10], tint: "#E4491F" },
     { id: "hiring", title: "Recruitment campaign", group: "Posters & print", line: "Hiring posters", media: "fan", local: ["hiring", 6], tint: "#A2443E" },
-    { id: "fortune", title: "Fortune PSC Academy", group: "Posters & print", line: "Visuals for a coaching academy", media: "img", cover: "img/behance/fortune.webp", remote: "fortune", url: "https://www.behance.net/gallery/170821401/Fortune-Academy" },
-    { id: "roadsafety", title: "Road safety awareness", group: "Posters & print", line: "Awareness campaign posters", media: "img", cover: "img/behance/roadsafety.webp", remote: "roadsafety", url: "https://www.behance.net/gallery/164364417/Road-Safety-Awareness-programme" },
+    { id: "fortune", title: "Fortune PSC Academy", group: "Posters & print", line: "Visuals for a coaching academy", media: "img", cover: "fortune.webp", remote: "fortune", url: "https://www.behance.net/gallery/170821401/Fortune-Academy" },
+    { id: "roadsafety", title: "Road safety awareness", group: "Posters & print", line: "Awareness campaign posters", media: "img", cover: "roadsafety.webp", remote: "roadsafety", url: "https://www.behance.net/gallery/164364417/Road-Safety-Awareness-programme" },
     { id: "vector", title: "Vector illustration", group: "Illustration", line: "Illustrations drawn in Adobe Illustrator", media: "fan", local: ["vector", 2], tint: "#95361F" },
     { id: "restoration", title: "Photo restoration", group: "Retouching", line: "Restoring a faded old photograph in Photoshop", media: "swap", local: ["restoration", 2], captions: ["Before", "After"] },
-    { id: "lettering", title: "Malayalam lettering", group: "Illustration", line: "Lettering and floral illustration", media: "img", cover: "img/behance/lettering.webp", remote: "lettering", url: "https://www.behance.net/gallery/252183909/Adobe-illustrator" },
+    { id: "lettering", title: "Malayalam lettering", group: "Illustration", line: "Lettering and floral illustration", media: "img", cover: "lettering.webp", remote: "lettering", url: "https://www.behance.net/gallery/252183909/Adobe-illustrator" },
     { id: "reel", title: "Motion reel", group: "Motion", line: "Motion graphics, on YouTube", media: "reel" }
   ],
   skills: [["Photoshop", 9], ["Autodesk Maya", 9], ["Illustrator", 8], ["Blender", 8], ["Substance Painter", 7], ["After Effects", 7], ["InDesign", 6], ["Premiere Pro", 6]],
@@ -178,7 +178,7 @@ h2{font-size:clamp(32px,4.6vw,52px)}
     <div class="bust" id="bust" role="button" tabindex="0" aria-label="Portrait of Anoop. Press to say hi.">
       <div class="eye"><i class="iris"></i><i class="lid"></i></div>
       <div class="eye"><i class="iris"></i><i class="lid"></i></div>
-      <img src="img/portrait.webp" width="1100" height="735" alt="Illustrated portrait of Anoop Janardhanan, smiling, chin resting on his hand">
+      <img src="portrait.webp" width="1100" height="735" alt="Illustrated portrait of Anoop Janardhanan, smiling, chin resting on his hand">
       <p class="psst" id="psst">Move your cursor. I'm watching.</p>
       <div class="bubble" id="bubble" aria-live="polite"></div>
     </div>
@@ -300,7 +300,7 @@ h2{font-size:clamp(32px,4.6vw,52px)}
   <div class="wrap">
     <h2>Motion reel</h2>
     <a class="reelp" id="reelp" target="_blank" rel="noopener" data-cur="Play">
-      <span class="col"><img src="img/behance/gameassets.webp" alt=""><img src="img/work/campaign-01-s.webp" alt=""><img src="img/behance/highflame.webp" alt=""></span>
+      <span class="col"><img src="gameassets.webp" alt=""><img src="campaign-01-s.webp" alt=""><img src="highflame.webp" alt=""></span>
       <span class="play" aria-hidden="true"></span>
       <span class="cap"><b id="reelT"></b><span id="reelM"></span></span>
     </a>
@@ -329,7 +329,7 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 </style>
 <section class="band" id="about">
   <div class="wrap abt">
-    <div class="sticker" id="sticker" title="That's me"><img src="img/logo.webp" width="708" height="720" alt="Anoop Janardhanan creatives logo: illustrated portrait over an orange panel"></div>
+    <div class="sticker" id="sticker" title="That's me"><img src="logo.webp" width="708" height="720" alt="Anoop Janardhanan creatives logo: illustrated portrait over an orange panel"></div>
     <div>
       <h2>About me</h2>
       <div id="aboutP"></div>
@@ -460,7 +460,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
-const L = (k, n) => Array.from({length: n}, (_, i) => `img/work/${k}-${String(i + 1).padStart(2, "0")}.webp`);
+const L = (k, n) => Array.from({length: n}, (_, i) => `${k}-${String(i + 1).padStart(2, "0")}.webp`);
 const thumb = s => s.replace(".webp", "-s.webp");
 
 /* text slots */
