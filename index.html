@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anoop Janardhanan portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of a graphic designer and 3D artist, styled like a warm luxury poster with a playful illustrated self-portrait whose eyes follow the cursor and blink. Visitors browse branding, poster, packaging, illustration and 3D work in a filterable gallery with a lightbox, turn a 3D bee model between views, watch a motion reel and copy an email address. Deep oxblood, vermilion and gold tones with a cyan accent.">
+<meta name="claude:search" content="Personal portfolio website of a graphic designer and 3D artist, styled like a warm luxury poster with a playful illustrated self-portrait whose eyes follow the cursor and blink. Visitors browse branding, poster, packaging, illustration and 3D work in a filterable gallery with a lightbox, turn a 3D bee model between views, watch a motion reel, a podcast and teaching reels, download a CV and copy an email address. Deep oxblood, vermilion and gold tones with a cyan accent.">
 <meta name="description" content="Anoop Janardhanan, graphic designer and 3D artist in Cochin, Kerala, India. Branding, posters, packaging, illustration and 3D modelling.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E4491F'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23240C09'%3EAJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,14 +18,15 @@
 const SITE = {
   name: "Anoop Janardhanan",
   role: "Graphic designer & 3D artist",
-  intro: "Seven years in the industry: five in 3D modelling and engraving, two in branding and print design. Now faculty at Aanvios Multimedia Academy, Cochin.",
+  intro: "Seven years in the industry: five as a 3D artist and two in graphic design. Now faculty and graphic designer at Aanvios Multimedia Academy, Cochin.",
+  cv: "Anoop-Janardhanan-CV.pdf",
   place: "Cochin, Kerala, India",
   email: "jpanickeranu@gmail.com",
   behance: "https://www.behance.net/anooplal",
   youtube: "https://youtu.be/j62E7rMa6-M",
   reel: { id: "j62E7rMa6-M", title: "VertexVista 2024: Your Creative Partner for the Future", length: "1:38" },
-  statement: "Five years modelling and engraving in 3D taught me form and detail. Two years designing brands, posters and packaging taught me to make an idea read in a second. Now I teach both.",
-  groups: ["3D", "Branding & packaging", "Posters & print", "Illustration", "Retouching", "Motion"],
+  statement: "Five years as a 3D artist taught me form, light and detail. Two years designing brands, posters and packaging taught me to make an idea read in a second. Now I teach both.",
+  groups: ["3D", "Branding & packaging", "Logos", "Posters & print", "Illustration", "Retouching", "Motion"],
   /* media: "img" one cover, "fan" three images fanned, "swap" changes on hover, "reel" opens the video.
      images: your own list of image paths, e.g. ["my-poster.jpg"]. local: ["name", count] for name-01.webp and so on.
      remote: images shown straight from Behance (they load once the site is online).
@@ -37,6 +38,7 @@ const SITE = {
     { id: "stand", title: "Product display stand", group: "3D", line: "Retail display stand for Zokolat, modelled and rendered", media: "img", cover: "stand.webp", remote: "stand", url: "https://www.behance.net/gallery/170821141/Product-display-stand", featured: true },
     { id: "campaign", title: "Aanvios social campaign", group: "Posters & print", line: "Social media posters for Aanvios Multimedia Academy", media: "fan", local: ["campaign", 18], tint: "#A2443E", featured: true },
     { id: "gameassets", title: "3D game assets", group: "3D", line: "Scooter, handheld console and biplane. Turntable videos on Behance", media: "img", cover: "gameassets.webp", remote: "gameassets", url: "https://www.behance.net/gallery/178649191/3D-Game-assets", featured: true },
+    { id: "homnterio", title: "Homnterio Interior Solutions", group: "Logos", line: "Logo for an interior brand: primary and inverted versions, with foil card mockups", media: "img", cover: "homnterio-cover.webp", images: ["homnterio-01.webp", "homnterio-02.webp", "homnterio-03.webp", "homnterio-04.webp"] },
     { id: "unique", title: "UNIQUE 3D logo", group: "3D", line: "3D logo render", media: "img", cover: "unique.webp", remote: "unique", url: "https://www.behance.net/gallery/170820539/UNIQUE" },
     { id: "studio", title: "Studio floor design", group: "3D", line: "TV studio set, modelled in 3D", media: "img", cover: "studio.webp", remote: "studio", url: "https://www.behance.net/gallery/175994149/STUDIO-FLOOR-DESIGNING" },
     { id: "jumbo", title: "Jumbo Matches packaging", group: "Branding & packaging", line: "Matchbox packaging concept, front and back", media: "fan", local: ["jumbo", 2], tint: "#D99550" },
@@ -51,7 +53,7 @@ const SITE = {
     { id: "reel", title: "Motion reel", group: "Motion", line: "Motion graphics, on YouTube", media: "reel" }
   ],
   skills: [["Photoshop", 9], ["Autodesk Maya", 9], ["Illustrator", 8], ["Blender", 8], ["Substance Painter", 7], ["After Effects", 7], ["InDesign", 6], ["Premiere Pro", 6]],
-  knows: ["Colour theory", "Typography", "Branding strategy", "Digital image composition", "Visual hierarchy", "Product design"],
+  knows: ["Colour theory", "Typography", "Layout design", "Logo design", "Branding strategy", "Social media design", "Print design", "Digital image composition", "Image retouching", "Visual hierarchy", "3D visualisation", "Product design"],
   services: [
     ["brand", "Branding", "Logos, identities and the rules that keep them consistent"],
     ["poster", "Poster design", "Campaign, event and social posters"],
@@ -63,15 +65,26 @@ const SITE = {
     ["nodes", "Creative workflow", "Planning a campaign from brief to files"]
   ],
   experience: [
-    ["2025 to now", "Faculty and graphic designer", "Aanvios Multimedia Academy, Cochin", "Teaching, and designing the academy's brochures, campaigns and hiring posters."],
-    ["2024 to 2025", "Freelance graphic designer", "Independent", "Brand identities, posters, packaging and motion work for clients."],
-    ["2019 to 2024", "3D modelling and engraving artist", "C-Design Pvt. Ltd., Thrissur", "Modelling and texturing in Maya, Blender and Photoshop."]
+    ["2025 to now", "Faculty and graphic designer", "Aanvios Multimedia Academy, Kaloor, Cochin", "Teaching graphic design with industry-standard workflows, mentoring students in Adobe Creative Suite, and creating the academy's promotional, social media and branding work."],
+    ["2024", "Freelance graphic designer", "Remote", "Logos, posters, social media creatives, brochures and marketing material for local businesses and individual clients."],
+    ["2018 to 2023", "3D artist", "C-Design Pvt. Ltd., Thrissur", "3D models, textures, lighting and photorealistic renders, including visualisation for architectural and commercial presentations."]
+  ],
+  education: [
+    ["2018", "Diploma in 3D Animation and Visual Effects", "Arena Animation", ""]
   ],
   about: [
-    "I'm Anoop, a graphic designer and 3D artist from Kerala. I started in 3D: from 2019 to 2024 I modelled, textured and engraved at C-Design Pvt. Ltd. in Thrissur, working in Maya, Blender and Photoshop.",
-    "In 2024 I went freelance as a graphic designer, making brand identities, posters, packaging and motion graphics. Since 2025 I've been faculty and graphic designer at Aanvios Multimedia Academy in Cochin."
+    "I'm Anoop, a graphic designer and 3D artist from Kerala. I trained in 3D animation and visual effects at Arena Animation, then spent 2018 to 2023 as a 3D artist at C-Design Pvt. Ltd. in Thrissur, making models, textures and photorealistic renders.",
+    "In 2024 I freelanced as a graphic designer, making logos, posters, social media creatives and brochures. Since 2025 I've been faculty and graphic designer at Aanvios Multimedia Academy in Cochin. I work in English and Malayalam."
   ],
-  teaching: "The brochure, campaign, event and hiring posters in this portfolio were made for Aanvios, where I also teach."
+  teaching: "The brochure, campaign, event and hiring posters in this portfolio were made for Aanvios, where I also teach. You can watch me on the academy's podcast and design reels above.",
+  podcast: { id: "AP6huKrmd8k", url: "https://youtu.be/AP6huKrmd8k", title: "Meet Our Mentors, episode 01", line: "Aanvios Multimedia Academy podcast, on YouTube" },
+  /* reels: [video file, poster image, title, length] */
+  reels: [
+    ["reel-1.mp4", "reel-1.webp", "Concept is king", "1:31"],
+    ["reel-2.mp4", "reel-2.webp", "Design without research?", "0:32"],
+    ["reel-3.mp4", "reel-3.webp", "Design without these? Think again", "0:33"],
+    ["reel-4.mp4", "reel-4.webp", "On poster design", "1:06"]
+  ]
 };
 </script>
 <style>
@@ -114,7 +127,7 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 </style>
 <nav class="nav" id="nav" aria-label="Main">
   <a class="mono" href="#top" aria-label="Back to top">AJ</a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#bee">3D</a></li><li><a href="#reel">Reel</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#work">Work</a></li><li><a href="#bee">3D</a></li><li><a href="#reel">Reel</a></li><li><a href="#teach">Teaching</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
   <a class="btn pri" href="#contact">Say hello</a>
 </nav>
 
@@ -147,6 +160,9 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 .hero h1{font-size:clamp(30px,2.9vw,42px);margin-bottom:16px}
 .intro{margin:0 0 26px;color:var(--dim);max-width:36ch}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
+.cvl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;color:var(--cream);font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:2px;text-underline-offset:6px}
+.cvl small{font-weight:500;font-size:12px;color:var(--night);background:var(--cyan);padding:3px 7px;border-radius:6px;text-decoration:none}
+.cvl:hover{color:var(--cyan)}
 .stat,.avail{padding:18px 20px;border-radius:20px;background:rgba(36,12,9,.42);border:1px solid rgba(248,234,219,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .stat b{display:block;font:800 64px/.9 var(--disp);color:var(--ochre)}
 .stat span{font-size:14px;color:var(--dim)}
@@ -172,6 +188,7 @@ h2{font-size:clamp(32px,4.6vw,52px)}
     <h1 data-t="name"></h1>
     <p class="intro" data-t="intro"></p>
     <div class="btns"><a class="btn pri" href="#work">See my work</a><a class="btn ghost" href="#contact">Say hello</a></div>
+    <a class="cvl" id="cvH" target="_blank" rel="noopener">Download my CV <small>PDF</small></a>
   </div>
   <div class="stage">
     <div class="giant" id="big" aria-hidden="true"></div>
@@ -313,6 +330,46 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 .say p span{opacity:.18;transition:opacity .35s}
 .say p span.lit{opacity:1}
 </style>
+<style>
+#teach{background:var(--night2)}
+#teach .sub{color:var(--dim);max-width:60ch;margin:12px 0 0}
+.pod{position:relative;display:block;aspect-ratio:21/9;border-radius:24px;overflow:hidden;margin-top:30px;text-decoration:none;color:var(--cream);background:#000}
+.pod.playing{aspect-ratio:16/9}
+.pod img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pod:hover img{transform:scale(1.03)}
+.pod .play{position:absolute;left:50%;top:50%;z-index:1;width:clamp(64px,8vw,104px);aspect-ratio:1;border-radius:50%;background:var(--verm);transform:translate(-50%,-50%);display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+.pod:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.pod .play::after{content:"";border-left:24px solid var(--cream);border-block:15px solid transparent;margin-left:6px}
+.podcap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin:14px 4px 0}
+.podcap b{font:700 clamp(18px,2vw,24px)/1.25 var(--disp)}
+.podcap span{color:var(--dim);font-size:14px}
+.pod iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(14px,1.6vw,20px)}
+.rl{position:relative;margin:0;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;cursor:pointer}
+.rl video{width:100%;height:100%;object-fit:cover;display:block}
+.rl .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(0deg,rgba(24,8,6,.9),rgba(24,8,6,0) 50%);transition:opacity .3s}
+.rl.live .ov{opacity:0;pointer-events:none}
+.rl .ov b{font:700 17px/1.25 var(--disp)}
+.rl .ov span{font-size:13px;color:var(--dim);margin-top:4px}
+.rl .ov i{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background:var(--cyan);display:grid;place-items:center;transition:transform .3s}
+.rl .ov i::after{content:"";border-left:14px solid var(--night);border-block:9px solid transparent;margin-left:4px}
+.rl:hover .ov i{transform:scale(1.12)}
+@media(max-width:900px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.rl{flex:0 0 min(62vw,280px);scroll-snap-align:start}}
+@media(max-width:600px){.pod{aspect-ratio:16/9}}
+</style>
+<section class="band" id="teach">
+  <div class="wrap">
+    <h2>Teaching on camera</h2>
+    <p class="sub">I teach graphic design at Aanvios Multimedia Academy in Cochin. Here's an episode of the academy's mentor podcast and a set of short design reels.</p>
+    <a class="pod" id="podA" target="_blank" rel="noopener" data-cur="Play">
+      <img src="podcast.webp" alt="Meet Our Mentors podcast, episode 01, with Anoop Janardhanan, faculty" loading="lazy">
+      <span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="podcap"><b id="podT"></b><span id="podM"></span></p>
+    <div class="reels" id="reels"></div>
+  </div>
+</section>
+
 <section class="band say" aria-label="Statement"><p id="say"></p></section>
 
 <style>
@@ -381,10 +438,11 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 .xp b{display:block;font:700 22px/1.25 var(--disp)}
 .xp span{color:var(--cyan);font-size:15px}
 .xp p{margin:6px 0 0;color:var(--dim)}
+.eduh{font-size:clamp(24px,2.6vw,32px);margin-top:48px}
 @media(max-width:600px){.xp li{grid-template-columns:1fr}}
 </style>
 <section class="band" id="experience" style="padding-top:0">
-  <div class="wrap"><h2>Experience</h2><ol class="xp" id="xp"></ol></div>
+  <div class="wrap"><h2>Experience</h2><ol class="xp" id="xp"></ol><h3 class="eduh">Education</h3><ol class="xp" id="edu"></ol></div>
 </section>
 
 <style>
@@ -407,7 +465,7 @@ h2{font-size:clamp(32px,4.6vw,52px)}
     <p class="hello" aria-label="Say hello"></p>
     <p class="lead">Hiring a designer who can also model in 3D? I'm open to new roles and projects. Write to me and I'll reply.</p>
     <div class="mail"><a class="addr" id="mailA"></a><button class="btn dark" id="copy" type="button">Copy email</button></div>
-    <div class="links"><a class="btn" id="behA" target="_blank" rel="noopener">Behance</a><a class="btn" id="ytA" target="_blank" rel="noopener">YouTube</a></div>
+    <div class="links"><a class="btn dark" id="cvC" target="_blank" rel="noopener">Download CV</a><a class="btn" id="behA" target="_blank" rel="noopener">Behance</a><a class="btn" id="ytA" target="_blank" rel="noopener">YouTube</a></div>
     <p class="where">Based in <span data-t="place"></span>.</p>
   </div>
 </section>
@@ -552,7 +610,7 @@ $("#grid").innerHTML = shown.map(p => {
   const big = p.featured ? ` big" style="--span:${spans[fi++] || 6}` : "";
   return `<button class="card${big}" data-id="${esc(p.id)}" data-g="${esc(p.group)}" data-cur="${p.media === "reel" ? "Play" : "View"}" aria-label="${esc(p.title)}, ${esc(p.group)}"><span class="media">${mediaHTML(p)}</span><span class="meta"><span><b>${esc(p.title)}</b><span>${esc(p.line)}</span></span><em>${esc(count(p))}</em></span></button>`;
 }).join("");
-$("#wcount").textContent = `${shown.length} projects in 3D, branding, print, illustration, retouching and motion.`;
+$("#wcount").textContent = `${shown.length} projects in 3D, branding, logos, print, illustration, retouching and motion.`;
 const groups = ["All", ...SITE.groups];
 $("#chips").innerHTML = groups.map((g, i) => `<button class="chip" aria-pressed="${i === 0}" data-g="${esc(g)}">${esc(g)}<small>${g === "All" ? shown.length : shown.filter(p => p.group === g).length}</small></button>`).join("");
 $("#chips").addEventListener("click", e => {
@@ -621,6 +679,32 @@ if (window.top === window.self) rp.addEventListener("click", e => {
   rp.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(SITE.reel.id)}?autoplay=1&rel=0" title="${esc(SITE.reel.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 }, {once: true});
 
+/* podcast and teaching reels */
+const pod = $("#podA"), P = SITE.podcast;
+pod.href = P.url; $("#podT").textContent = P.title; $("#podM").textContent = P.line;
+if (window.top === window.self) pod.addEventListener("click", e => {
+  e.preventDefault(); pod.classList.add("playing");
+  pod.insertAdjacentHTML("beforeend", `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(P.id)}?autoplay=1&rel=0" title="${esc(P.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`);
+}, {once: true});
+$("#reels").innerHTML = SITE.reels.map(r => `<figure class="rl" data-cur="Play"><video src="${esc(r[0])}" poster="${esc(r[1])}" muted loop playsinline preload="none"></video><figcaption class="ov"><i aria-hidden="true"></i><b>${esc(r[2])}</b><span>${esc(r[3])}, tap for sound</span></figcaption></figure>`).join("");
+const rls = $$(".rl");
+rls.forEach(f => {
+  const v = f.querySelector("video");
+  f.tabIndex = 0; f.setAttribute("role", "button"); f.setAttribute("aria-label", "Play reel: " + f.querySelector("b").textContent);
+  if (fine && !calm) {
+    f.addEventListener("pointerenter", () => { if (!f.classList.contains("live")) { v.muted = true; v.play().catch(() => {}); } });
+    f.addEventListener("pointerleave", () => { if (!f.classList.contains("live")) v.pause(); });
+  }
+  const go = () => {
+    if (f.classList.contains("live")) return;
+    rls.forEach(o => { if (o !== f) { const ov = o.querySelector("video"); ov.pause(); ov.muted = true; ov.controls = false; o.classList.remove("live"); } });
+    f.classList.add("live"); v.muted = false; v.controls = true; v.currentTime = 0; v.play().catch(() => {});
+  };
+  f.addEventListener("click", go);
+  f.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+});
+$("#cvH").href = SITE.cv; $("#cvC").href = SITE.cv;
+
 /* statement */
 const say = $("#say");
 say.innerHTML = SITE.statement.split(" ").map(w => `<span>${esc(w)}</span> `).join("");
@@ -646,7 +730,9 @@ const IC = {
 const SC = [["var(--verm)", "var(--cream)"], ["var(--ochre)", "var(--night)"], ["var(--night2)", "var(--cream)"], ["var(--brick)", "var(--cream)"], ["var(--cyan)", "var(--night)"], ["var(--rust)", "var(--cream)"], ["var(--cream)", "var(--night)"], ["var(--verm)", "var(--cream)"]];
 const ROT = [-7, 5, -3, 6, -5, 3, -6, 4];
 $("#svc").innerHTML = SITE.services.map((s, i) => `<article class="sc" tabindex="0" style="--r:${ROT[i % 8]}deg;--y:${i % 2 ? 18 : 0}px;background:${SC[i % 8][0]};color:${SC[i % 8][1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[s[0]] || IC.brand}</svg><div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div></article>`).join("");
-$("#xp").innerHTML = SITE.experience.map(x => `<li><time>${esc(x[0])}</time><div><b>${esc(x[1])}</b><span>${esc(x[2])}</span><p>${esc(x[3])}</p></div></li>`).join("");
+const xpRow = x => `<li><time>${esc(x[0])}</time><div><b>${esc(x[1])}</b><span>${esc(x[2])}</span>${x[3] ? `<p>${esc(x[3])}</p>` : ""}</div></li>`;
+$("#xp").innerHTML = SITE.experience.map(xpRow).join("");
+$("#edu").innerHTML = (SITE.education || []).map(xpRow).join("");
 
 /* contact */
 $(".hello").innerHTML = "Say hello".split(" ").map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span>${esc(c)}</span>`).join("")}</span>`).join(" ");
