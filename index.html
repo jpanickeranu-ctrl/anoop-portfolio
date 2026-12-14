@@ -22,6 +22,7 @@ const SITE = {
   cv: "Anoop-Janardhanan-CV.pdf",
   place: "Cochin, Kerala, India",
   email: "jpanickeranu@gmail.com",
+  phone: "+91 77366 77505",
   behance: "https://www.behance.net/anooplal",
   youtube: "https://youtu.be/j62E7rMa6-M",
   reel: { id: "j62E7rMa6-M", title: "VertexVista 2024: Your Creative Partner for the Future", length: "1:38" },
@@ -453,6 +454,8 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 #contact .lead{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:0 0 30px}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .mail a.addr{font:700 clamp(20px,3vw,36px)/1.2 var(--disp);color:var(--cream);text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere}
+.tel{margin:18px 0 0;font-size:clamp(16px,1.6vw,19px)}
+.tel a{font:700 clamp(19px,2.4vw,28px)/1.2 var(--disp);color:var(--cream);text-decoration-thickness:2px;text-underline-offset:6px;margin-left:6px;white-space:nowrap}
 .btn.dark{background:var(--night);color:var(--cream)}
 .btn.dark:hover{background:var(--cyan);color:var(--night)}
 .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -465,6 +468,7 @@ h2{font-size:clamp(32px,4.6vw,52px)}
     <p class="hello" aria-label="Say hello"></p>
     <p class="lead">Hiring a designer who can also model in 3D? I'm open to new roles and projects. Write to me and I'll reply.</p>
     <div class="mail"><a class="addr" id="mailA"></a><button class="btn dark" id="copy" type="button">Copy email</button></div>
+    <p class="tel" id="telP">Or call <a id="telA"></a></p>
     <div class="links"><a class="btn dark" id="cvC" target="_blank" rel="noopener">Download CV</a><a class="btn" id="behA" target="_blank" rel="noopener">Behance</a><a class="btn" id="ytA" target="_blank" rel="noopener">YouTube</a></div>
     <p class="where">Based in <span data-t="place"></span>.</p>
   </div>
@@ -737,6 +741,7 @@ $("#edu").innerHTML = (SITE.education || []).map(xpRow).join("");
 /* contact */
 $(".hello").innerHTML = "Say hello".split(" ").map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span>${esc(c)}</span>`).join("")}</span>`).join(" ");
 const ma = $("#mailA"); ma.textContent = SITE.email; ma.href = "mailto:" + SITE.email;
+if (SITE.phone) { const ta = $("#telA"); ta.textContent = SITE.phone; ta.href = "tel:" + SITE.phone.replace(/[^+\d]/g, ""); } else $("#telP").hidden = true;
 $("#behA").href = SITE.behance; $("#ytA").href = SITE.youtube;
 $("#copy").addEventListener("click", async e => {
   const b = e.currentTarget;
