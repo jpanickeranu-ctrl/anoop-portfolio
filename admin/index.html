@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anoop Portfolio · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="../supabase-config.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#100d0d;--panel:#1c1716;--line:#3b2b27;--text:#f8eadb;--muted:#b8a69b;--hot:#e4491f;--gold:#d99550}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#3a1711 0,transparent 38%),var(--bg);color:var(--text);font:15px 'DM Sans',sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:12px 17px;background:var(--hot);color:#fff;font-weight:700}button.secondary{background:#302522;border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}.wrap{max-width:1180px;margin:auto;padding:28px 22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.brand{font:700 24px 'Space Grotesk';letter-spacing:-1px}.brand span{color:var(--gold)}.muted{color:var(--muted)}.panel{background:#1c1716eF;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 70px #0005}.login{max-width:430px;margin:8vh auto}.login h1,.heading{font:700 28px 'Space Grotesk';margin:0 0 8px}.field{display:grid;gap:7px;margin:16px 0}.field label{font-size:13px;color:var(--muted)}input,textarea{width:100%;background:#100d0d;border:1px solid var(--line);border-radius:10px;padding:13px;color:var(--text);outline:none}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:58vh;resize:vertical;font:13px/1.6 ui-monospace,monospace}.hidden{display:none!important}.notice{padding:13px 15px;background:#39251c;border:1px solid #80502f;border-radius:10px;color:#f5c78e;margin:15px 0;line-height:1.5}.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{padding:17px;border-radius:13px;background:#120f0f;border:1px solid var(--line)}.stat b{display:block;font:700 25px 'Space Grotesk';color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}.status{font-size:13px;color:var(--muted);margin-left:auto}.small{font-size:12px;color:var(--muted);line-height:1.5}.file{max-width:420px}a{color:var(--gold)}@media(max-width:650px){.wrap{padding:18px 13px}.panel{padding:17px}.stats{grid-template-columns:1fr 1fr}.top{align-items:flex-start}.heading{font-size:23px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">ANOOP<span>.</span> ADMIN</div><a href="../" target="_blank">View portfolio ↗</a></header>
+<section id="login" class="panel login"><h1>Welcome back.</h1><p class="muted">Sign in to manage your portfolio.</p>
+<div id="configNotice" class="notice hidden">Add your Supabase publishable key in <b>supabase-config.js</b> before signing in. Use the publishable key only — never the secret/service_role key.</div>
+<form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginBtn" type="submit">Sign in</button></form><p id="loginMsg" class="small"></p></section>
+<section id="app" class="hidden">
+<div class="top"><div><h1 class="heading">Portfolio dashboard</h1><div class="muted" id="userEmail"></div></div><button class="secondary" id="logout">Sign out</button></div>
+<div class="stats"><div class="stat"><b id="projectCount">—</b><span>Projects</span></div><div class="stat"><b id="skillCount">—</b><span>Skills</span></div><div class="stat"><b id="updated">—</b><span>Last saved</span></div></div>
+<div class="panel"><h2 class="heading" style="font-size:21px">Edit portfolio content</h2><p class="muted">Your existing portfolio content is imported automatically the first time. Edit the JSON below to update text, projects, skills, services, experience, education, reels and contact details. Keep the JSON format valid.</p>
+<div class="bar"><button id="import">Import current website content</button><button class="secondary" id="reload">Reload saved content</button><span class="status" id="status">Connecting…</span></div>
+<textarea id="editor" spellcheck="false" aria-label="Portfolio content JSON"></textarea>
+<div class="bar"><button id="save">Save changes</button><span class="small">Changes appear on the public portfolio after refresh.</span></div>
+</div>
+<div class="panel" style="margin-top:18px"><h2 class="heading" style="font-size:21px">Upload portfolio media</h2><p class="muted">Upload images, videos or PDF files to your public portfolio-media bucket. Copy the resulting URL into the relevant project or profile field in the editor.</p><div class="bar"><input class="file" id="mediaFile" type="file" accept="image/*,video/*,.pdf"><button id="upload">Upload file</button></div><p id="uploadMsg" class="small"></p></div>
+</section></main>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const cfg=window.PORTFOLIO_SUPABASE||{}, configured=cfg.url&&cfg.key&&!cfg.key.includes('PASTE_');
+const $=id=>document.getElementById(id);
+if(!configured){$('configNotice').classList.remove('hidden');$('loginBtn').disabled=true;}
+const sb=configured?createClient(cfg.url,cfg.key):null;
+const setStatus=t=>$('status').textContent=t;
+let current=null;
+function parseJson(){try{return JSON.parse($('editor').value)}catch(e){throw new Error('JSON error: '+e.message)}}
+function refreshStats(d){$('projectCount').textContent=(d.projects||[]).length;$('skillCount').textContent=(d.skills||[]).length}
+async function importDefaults(){setStatus('Importing…');const res=await fetch('../index.html',{cache:'no-store'});if(!res.ok)throw new Error('Could not load the current portfolio page.');const source=await res.text();const m=source.match(/window\.PORTFOLIO_DEFAULTS\s*=\s*(\{[\s\S]*?\n\};)/);if(!m)throw new Error('Could not find the original portfolio content.');const obj=Function('return ('+m[1].replace(/;\s*$/,'')+')')();$('editor').value=JSON.stringify(obj,null,2);refreshStats(obj);setStatus('Original content loaded — save to publish it.');}
+async function loadSaved(){if(!sb)return;setStatus('Loading…');const {data,error}=await sb.from('portfolio_data').select('content,updated_at').eq('id',1).maybeSingle();if(error)throw error;if(data){current=data.content;$('editor').value=JSON.stringify(data.content,null,2);refreshStats(data.content);$('updated').textContent=new Date(data.updated_at||Date.now()).toLocaleDateString();setStatus('Saved content loaded.')}else{await importDefaults();setStatus('No saved version yet. Save to publish your current site content.');}}
+async function showApp(session){$('login').classList.add('hidden');$('app').classList.remove('hidden');$('userEmail').textContent=session.user.email;try{await loadSaved()}catch(e){setStatus(e.message);$('editor').value='';}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;$('loginMsg').textContent='Signing in…';const {data,error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginMsg').textContent=error.message;return}await showApp(data.session)});
+$('logout').addEventListener('click',async()=>{await sb.auth.signOut();$('app').classList.add('hidden');$('login').classList.remove('hidden')});
+$('import').addEventListener('click',async()=>{try{await importDefaults()}catch(e){setStatus(e.message)}});
+$('reload').addEventListener('click',async()=>{try{await loadSaved()}catch(e){setStatus(e.message)}});
+$('save').addEventListener('click',async()=>{try{const content=parseJson();setStatus('Saving…');const {error}=await sb.from('portfolio_data').upsert({id:1,content,updated_at:new Date().toISOString()});if(error)throw error;current=content;refreshStats(content);$('updated').textContent='Just now';setStatus('Saved successfully. Refresh your public site to see changes.')}catch(e){setStatus(e.message)}});
+$('upload').addEventListener('click',async()=>{const file=$('mediaFile').files[0];if(!file){$('uploadMsg').textContent='Choose a file first.';return}const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');const path=Date.now()+'-'+safe;$('uploadMsg').textContent='Uploading…';const {error}=await sb.storage.from('portfolio-media').upload(path,file,{upsert:false,contentType:file.type||undefined});if(error){$('uploadMsg').textContent=error.message;return}const {data}=sb.storage.from('portfolio-media').getPublicUrl(path);$('uploadMsg').innerHTML='Uploaded: <a href="'+data.publicUrl+'" target="_blank" rel="noopener">Open file</a> · '+data.publicUrl;try{await navigator.clipboard.writeText(data.publicUrl)}catch{}});
+if(sb){const {data:{session}}=await sb.auth.getSession();if(session)await showApp(session);}
+</script></body></html>
