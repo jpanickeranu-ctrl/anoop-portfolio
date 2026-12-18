@@ -15,7 +15,7 @@
    EDIT YOUR SITE HERE. Change text, links and projects below; the page
    builds itself from this block. Images sit next to this file.
    ===================================================================== */
-const SITE = {
+window.PORTFOLIO_DEFAULTS = {
   name: "Anoop Janardhanan",
   role: "Graphic designer & 3D artist",
   intro: "Seven years in the industry: five as a 3D artist and two in graphic design. Now faculty and graphic designer at Aanvios Multimedia Academy, Cochin.",
@@ -512,7 +512,18 @@ h2{font-size:clamp(32px,4.6vw,52px)}
 </div>
 <div class="cur" id="cur" aria-hidden="true"><span></span></div>
 
-<script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+let SITE = window.PORTFOLIO_DEFAULTS;
+const cfg = window.PORTFOLIO_SUPABASE || {};
+if (cfg.url && cfg.key && !cfg.key.includes('PASTE_')) {
+  try {
+    const sb = createClient(cfg.url, cfg.key);
+    const { data, error } = await sb.from('portfolio_data').select('content').eq('id', 1).maybeSingle();
+    if (!error && data?.content) SITE = data.content;
+    else if (error) console.warn('Portfolio is using its built-in content:', error.message);
+  } catch (e) { console.warn('Portfolio is using its built-in content:', e); }
+}
 {
 const REMOTE = {"highflame":["1400_webp/c9c0a8147028177.62bb104613580.jpg","1400_webp/2af78b147028177.62bb1046164b1.jpg","1400_webp/4cb5e2147028177.62bb104614763.jpg","1400_webp/b46bb7147028177.62bb104615528.jpg","1400_webp/b047ef147028177.62bb104615ce0.jpg","1400_webp/461e42147028177.62bb104612c76.jpg","1400_webp/88f136147028177.62bb104614d41.jpg","1400_webp/7e4fb9147028177.62bb104613be2.jpg","1400_webp/71b9b9147028177.62bb104614237.jpg","disp_webp/509b6b147028177.63f5b717557bd.jpg"],"zokolat":["hd_webp/e10284175994613.64bd860e47d8a.jpg","hd_webp/bc4d0f175994613.64bd860e49d4a.jpg","hd_webp/b8c47e175994613.64bd860e493f0.jpg","hd_webp/1bde5f175994613.64bd860e4b167.jpg","hd_webp/179b6e175994613.64bd860e4bcd0.jpg","hd_webp/8c4bf3175994613.64bd860e488d5.jpg","hd_webp/d0f07e175994613.64bd860e4a856.jpg","hd_webp/181597175994613.64bd8ddd7c0ca.jpg"],"stand":["1400_webp/fcbfba170821141.64648f539ae14.jpg","1400_webp/d9a24c170821141.64648f539ba6b.jpg","1400_webp/4c2d17170821141.64648f539d459.jpg","1400_webp/9f0912170821141.64648f539c75d.jpg","1400_webp/42ac19170821141.64648f539e089.jpg"],"studio":["1400_webp/88b87e175994149.64bd83f81ffb8.png","1400_webp/f2107c175994149.64bd83f82274e.png","1400_webp/7ee5a5175994149.64bd83f821168.jpg"],"gameassets":[],"unique":["1400_webp/9970c0170820539.64648d1e66ddd.jpg","1400_webp/ebb02d170820539.64648e28d1b00.jpg","hd_webp/6920d2170820539.64648e28d0c3f.jpg","1400_webp/f65445170820539.64648e28d0227.jpg","1400_webp/a210fa170820539.64648e28cee36.jpg","hd_webp/36470b170820539.64a6692ff33db.jpg","hd_webp/ff20f4170820539.64a6692ff23cc.jpg","1400_webp/fe5d06170820539.64a66930005d5.jpg"],"fortune":["max_3840_webp/03a0a3170821401.64649001c7713.jpg","max_3840_webp/054398170821401.64649001c6838.jpg","max_3840_webp/0fad7a170821401.64649001c587e.jpg","max_1200_webp/e5f08a170821401.64a669bd1ec38.jpg"],"roadsafety":["1400_webp/4c884a164364417.63f5b08367701.jpg","fs_webp/344a36164364417.63f5b0836a4f7.jpg","1400_webp/0e76bd164364417.63f5b083687b2.jpg","1400_webp/f88161164364417.63f5b083696c4.jpg","1400_webp/6f109c164364417.64a66a6882c5b.jpg","1400_webp/86e4ce164364417.64a66a6883f74.jpg","1400_webp/986f9f164364417.64a66a6881c4e.jpg","1400_webp/886281164364417.6507f367400f5.jpg"],"lettering":["hd_webp/b6190f252183909.6a48f51791e90.jpg"]};
 const RBASE = "https://mir-s3-cdn-cf.behance.net/project_modules/";
