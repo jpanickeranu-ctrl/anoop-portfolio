@@ -26,7 +26,10 @@
 </section></main>
 <script type="module">
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-const cfg=window.PORTFOLIO_SUPABASE||{}, configured=cfg.url&&cfg.key&&!cfg.key.includes('PASTE_');
+const cfg=window.PORTFOLIO_SUPABASE||{
+  url:'https://xnhmdzrkzkaywqrxulkt.supabase.co',
+  key:'sb_publishable_SmnVkH91_8Sv7NqDUlqweA_YGYoY9K2'
+}, configured=!!(cfg.url&&cfg.key&&!cfg.key.includes('PASTE_'));
 const $=id=>document.getElementById(id);
 if(!configured){$('configNotice').classList.remove('hidden');$('loginBtn').disabled=true;}
 const sb=configured?createClient(cfg.url,cfg.key):null;
